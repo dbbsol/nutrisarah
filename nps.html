@@ -85,8 +85,46 @@ addEventListener('scroll',()=>{const d=document.documentElement,b=$('bar');if(b)
   if(fine){document.body.insertAdjacentHTML('beforeend','<div class="glow"></div>');const g=document.querySelector('.glow');
     addEventListener('pointermove',e=>{g.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;g.classList.add('on')},{passive:true})}
 })();
-</script><script>/* SUBSTITUA a linha abaixo pela linha "const CONFIG = {...};" gerada pelo Apps Script (menu Sarah > Recriar formulários, ou Registro de execução). */
-const CONFIG = null;</script><script>
+</script><script>/* Configuração dos formulários do Google (gerada pelo Apps Script) */
+const CONFIG = {
+ "cad": {
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLScXvqzcXtYZJpOpjMm8V88C_de4acABilW8wNJ9e2o5U50A8A/formResponse",
+  "ids": {
+   "nome": "entry.330167701",
+   "email": "entry.1251621508",
+   "whats": "entry.938559551",
+   "objetivo": "entry.1917193192",
+   "atendimento": "entry.2062828612",
+   "plano": "entry.1958616004",
+   "origem": "entry.713228862",
+   "consulta": "entry.614697515",
+   "contato": "entry.46452732",
+   "obs": "entry.1897927655"
+  }
+ },
+ "nps": {
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSc60X3wGT-ebugM2-CKDaE_Q5VZI_To9Fr5NkTGTafrXqTHaw/formResponse",
+  "ids": {
+   "nome": "entry.1336969404",
+   "nota": "entry.906480129",
+   "motivo": "entry.1375023621",
+   "adaptacao": "entry.886767706",
+   "adesao": "entry.929157555",
+   "dificuldade": "entry.1366916044",
+   "saciedade": "entry.300964515",
+   "emocional": "entry.446441439",
+   "hidratacao": "entry.9075191",
+   "intestino": "entry.2085032020",
+   "digestivo": "entry.884104070",
+   "sono": "entry.919236461",
+   "treino": "entry.918230785",
+   "energia": "entry.991630767",
+   "suporte": "entry.1446874096",
+   "ajuda": "entry.1678043251",
+   "depo": "entry.102166104"
+  }
+ }
+};</script><script>
 const IC={nome:'pessoa',nota:'estrela',motivo:'coracao',adaptacao:'maca',adesao:'alvo',dificuldade:'folha',saciedade:'maca',emocional:'coracao',hidratacao:'gota',intestino:'folha',digestivo:'folha',sono:'lua',treino:'raio',energia:'raio',suporte:'chat',ajuda:'lapis',depo:'estrela'};
 const SEC={nome:'Identificação',nota:'Avaliação',motivo:'Avaliação',adaptacao:'Plano alimentar',adesao:'Plano alimentar',dificuldade:'Plano alimentar',saciedade:'Fome e saciedade',emocional:'Fome e saciedade',hidratacao:'Hábitos',intestino:'Digestão',digestivo:'Digestão',sono:'Hábitos',treino:'Hábitos',energia:'Bem-estar',suporte:'Acompanhamento',ajuda:'Acompanhamento',depo:'Acompanhamento'};
 const HINT={nota:'0 = nada provável · 10 = muito provável',energia:'1 = muito baixa · 5 = muito alta',emocional:'Comer por ansiedade, tristeza ou sem fome física',digestivo:'Considere a última semana'};
