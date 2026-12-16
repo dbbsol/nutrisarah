@@ -118,7 +118,7 @@ function montar(qual,campos,fim){
     e.preventDefault();
     if(!ok()){st[i].classList.remove('shake');void st[i].offsetWidth;st[i].classList.add('shake');return}
     if(i<N-1){i++;show();return}
-    const cfg=typeof CONFIG!=='undefined'&&CONFIG&&CONFIG[qual];if(!cfg)return alert('Falta preencher o config.js');
+    const cfg=typeof CONFIG!=='undefined'&&CONFIG&&CONFIG[qual];if(!cfg)return alert('Falta preencher a configuração (CONFIG).');
     av.disabled=true;av.textContent='Enviando…';
     const d=new FormData(f),env=new URLSearchParams();campos.forEach(([k])=>env.append(cfg.ids[k],d.get(k)||''));
     try{await fetch(cfg.url,{method:'POST',mode:'no-cors',body:env});$("prog").style.width="100%";window.confete&&confete();f.innerHTML=`<div class="done sp">${fim}</div>`}
@@ -163,8 +163,37 @@ function montar(qual,campos,fim){
   addEventListener('pointerdown',e=>{for(let i=0;i<14;i++){const a=Math.random()*6.283,s=1+Math.random()*3;add(e.clientX,e.clientY,{vx:Math.cos(a)*s,vy:Math.sin(a)*s,d:.025,g:.04})}});
   window.confete=()=>{for(let i=0;i<140;i++){const a=-Math.PI/2+(Math.random()-.5)*2.2,s=6+Math.random()*9;add(innerWidth/2,innerHeight*.6,{vx:Math.cos(a)*s,vy:Math.sin(a)*s,d:.009,g:.22,r:3+Math.random()*4})}};
 })();
-</script><script>/* COLE AQUI o resultado do setup: troque a linha abaixo pela linha "const CONFIG = {...};" do Registro de execução */
-const CONFIG = null;</script><script>
+</script><script>/* Configuração gerada pelo setup (formulários do Google) */
+const CONFIG = {
+ "cad": {
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSd5fq1Ml-hPD5uIDiwIBprHsdrbhh_TkAyGD06nNMoOiJWThQ/formResponse",
+  "ids": {
+   "nome": "entry.1977740195",
+   "email": "entry.1328312989",
+   "whats": "entry.349619744",
+   "objetivo": "entry.89750303",
+   "atendimento": "entry.442781746",
+   "plano": "entry.612973585",
+   "origem": "entry.1848387445",
+   "obs": "entry.33057480"
+  }
+ },
+ "nps": {
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSeb28i7QNLD98y9YlRtYPVgE2zw7fNxJcnHt4b06Nmf6J-4sQ/formResponse",
+  "ids": {
+   "nome": "entry.1609360177",
+   "nota": "entry.2045399123",
+   "motivo": "entry.896245837",
+   "aderencia": "entry.338383160",
+   "energia": "entry.2102174322",
+   "dificuldade": "entry.1214550580",
+   "hidratacao": "entry.1210567779",
+   "intestino": "entry.370900999",
+   "ajuda": "entry.2078930607",
+   "depo": "entry.1046755171"
+  }
+ }
+};</script><script>
 montar('nps',[['nome','Qual é o teu nome completo?','text'],
 ['nota','De 0 a 10, quanto tu indicaria a Sarah?','',[0,1,2,3,4,5,6,7,8,9,10]],['motivo','O que mais pesou nessa nota?','area'],
 ['aderencia','As orientações couberam na tua rotina?','',['Sim','Na maior parte','Só às vezes','Não']],
